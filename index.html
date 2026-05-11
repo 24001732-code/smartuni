@@ -49,13 +49,11 @@
             display: flex; align-items: center; justify-content: center;
         }
 
-        /* TỐI ƯU HÓA HOÀN TOÀN CHO MOBILE (SỬA LỖI BỊ CHE KHUẤT) */
         @media (max-width: 767px) {
             body { flex-direction: column; }
             .galaxy-container { 
                 width: 100vw; 
                 height: 55vh; 
-                /* Thu nhỏ toàn bộ thiên hà 65% để vừa khít màn hình điện thoại */
                 transform: scale(0.65); 
                 transform-origin: center center;
             }
@@ -65,7 +63,6 @@
                 position: absolute; bottom: 0; 
                 pointer-events: none; 
             }
-            /* Phóng to chữ Label bù lại việc bị thu nhỏ */
             .node-label { font-size: 1.2rem !important; bottom: -30px !important; }
         }
 
@@ -93,6 +90,9 @@
             border: 1px dashed rgba(0, 240, 255, 0.2);
             border-radius: 50%;
             animation: spin 60s linear infinite;
+            
+            /* SỬA LỖI Ở ĐÂY: Cho phép chuột đâm xuyên qua tấm kính tàng hình */
+            pointer-events: none; 
         }
 
         .orbit-1 { width: 280px; height: 280px; }
@@ -113,9 +113,11 @@
             cursor: pointer;
             transition: all 0.3s ease;
             z-index: 15; 
+            
+            /* SỬA LỖI Ở ĐÂY: Khôi phục lại khả năng bắt tín hiệu bấm chuột cho các nút */
+            pointer-events: auto; 
         }
 
-        /* MỞ RỘNG VÙNG CHẠM TÀNG HÌNH CHO MOBILE (DỄ BẤM HƠN) */
         .node::before {
             content: '';
             position: absolute;
@@ -169,7 +171,6 @@
             .glass-panel { height: 95%; padding: 20px; }
         }
 
-        /* Nút đóng (×) */
         .close-panel {
             position: absolute; top: 15px; right: 20px;
             font-size: 1.8rem; font-weight: bold; color: rgba(255,255,255,0.5);
@@ -199,7 +200,6 @@
 
         .panel-content ul { padding-left: 20px; }
 
-        /* Màn hình chờ mặc định - Đã sửa lỗi căn giữa */
         .default-msg {
             position: absolute;
             top: 50%; left: 50%;
