@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -10,16 +10,11 @@
             --core-color: #00f0ff;
             --node-color: #4facfe;
             --bg-color: #020513;
-            --glass-bg: rgba(10, 20, 40, 0.6);
-            --glass-border: rgba(0, 240, 255, 0.2);
+            --glass-bg: rgba(10, 20, 40, 0.75);
+            --glass-border: rgba(0, 240, 255, 0.3);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Montserrat', sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
 
         body {
             background-color: var(--bg-color);
@@ -27,186 +22,164 @@
             overflow: hidden;
             height: 100vh;
             display: flex;
+            position: relative;
         }
 
-        /* ----- HIỆU ỨNG VŨ TRỤ (NGÔI SAO) ----- */
+        /* ----- HIỆU ỨNG VŨ TRỤ (NGÔI SAO) - ĐÃ TĂNG TỐC ----- */
         #starfield {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1; /* Đẩy xuống nền cuối cùng */
         }
 
         /* ----- BỐ CỤC CHÍNH ----- */
         .galaxy-container {
             position: relative;
-            width: 50%;
-            height: 100%;
+            width: 50%; height: 100%;
             z-index: 10;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
         }
 
-        .content-container {
+        .content-area {
             position: relative;
-            width: 50%;
-            height: 100%;
-            z-index: 10;
-            padding: 40px 60px 40px 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            width: 50%; height: 100%;
+            z-index: 20; /* Nằm trên thiên hà */
+            padding: 40px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* Tối ưu cho Mobile (QR Code scenario) */
+        @media (max-width: 767px) {
+            body { flex-direction: column; }
+            .galaxy-container { width: 100%; height: 60vh; }
+            .content-area { 
+                width: 100%; height: 40vh; 
+                padding: 15px; 
+                position: absolute; bottom: 0; 
+                pointer-events: none; /* Cho phép ấn xuyên qua khi panel chưa hiện */
+            }
         }
 
         /* ----- LÕI TRUNG TÂM (LUMI AI) ----- */
         .core {
             position: absolute;
-            width: 120px;
-            height: 120px;
+            width: 100px; height: 100px;
             background: radial-gradient(circle, #fff, var(--core-color));
             border-radius: 50%;
-            box-shadow: 0 0 50px var(--core-color), 0 0 100px var(--core-color) inset;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 1.2rem;
-            color: #020513;
-            text-align: center;
+            box-shadow: 0 0 40px var(--core-color), 0 0 10px #fff inset;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 1.1rem; color: #020513; text-align: center;
             z-index: 2;
             animation: pulseCore 3s infinite alternate;
         }
 
         @keyframes pulseCore {
-            0% { transform: scale(0.95); box-shadow: 0 0 40px var(--core-color); }
-            100% { transform: scale(1.05); box-shadow: 0 0 80px var(--core-color), 0 0 20px #fff; }
+            0% { transform: scale(0.95); box-shadow: 0 0 30px var(--core-color); }
+            100% { transform: scale(1.05); box-shadow: 0 0 70px var(--core-color), 0 0 20px #fff; }
         }
 
-        /* ----- CÁC NHÁNH (HÀNH TINH) ----- */
+        /* ----- CÁC NHÁNH (HÀNH TINH/NÚT AI) ----- */
         .orbit {
             position: absolute;
-            border: 1px dashed rgba(0, 240, 255, 0.15);
+            border: 1px dashed rgba(0, 240, 255, 0.2);
             border-radius: 50%;
             animation: spin 60s linear infinite;
         }
 
-        /* Kích thước quỹ đạo */
-        .orbit-1 { width: 300px; height: 300px; }
-        .orbit-2 { width: 450px; height: 450px; animation-direction: reverse; animation-duration: 80s;}
-        .orbit-3 { width: 600px; height: 600px; animation-duration: 100s;}
+        .orbit-1 { width: 280px; height: 280px; }
+        .orbit-2 { width: 420px; height: 420px; animation-direction: reverse; animation-duration: 80s; }
+        .orbit-3 { width: 560px; height: 560px; animation-duration: 100s; }
+
+        .node-container { width: 100%; height: 100%; position: absolute; }
+        /* Giữ label luôn thẳng đứng khi quỹ đạo xoay */
+        .orbit-1 .node-container { animation: spin 60s linear infinite reverse; }
+        .orbit-2 .node-container { animation: spin 80s linear infinite normal; }
+        .orbit-3 .node-container { animation: spin 100s linear infinite reverse; }
 
         .node {
             position: absolute;
-            width: 20px;
-            height: 20px;
+            width: 25px; height: 25px;
             background: var(--node-color);
             border-radius: 50%;
-            box-shadow: 0 0 15px var(--node-color);
+            box-shadow: 0 0 20px var(--node-color);
             cursor: pointer;
             transition: all 0.3s ease;
+            z-index: 15; /* Nằm trên quỹ đạo */
         }
 
-        .node:hover {
-            transform: scale(1.5);
-            background: #fff;
-            box-shadow: 0 0 30px #fff, 0 0 50px var(--core-color);
-        }
+        .node:hover { transform: scale(1.4); box-shadow: 0 0 40px var(--core-color), 0 0 10px #fff; }
+        .node:active { transform: scale(0.9); } /* Hiệu ứng khi nhấn */
 
-        /* Đặt vị trí các node trên quỹ đạo */
-        .node-1 { top: -10px; left: 140px; } /* I. Bối cảnh */
-        .node-2 { bottom: 60px; right: 0px; } /* II. Giải pháp */
-        .node-3 { top: 100px; left: -10px; } /* III. Công nghệ */
-        .node-4 { bottom: -10px; left: 280px; } /* IV. Tính mới */
+        /* Đặt vị trí so le */
+        .node-1 { top: -12.5px; left: 127.5px; } /* I. Bối cảnh */
+        .node-2 { bottom: 60px; right: -12.5px; } /* II. Giải pháp */
+        .node-3 { top: 90px; left: -12.5px; } /* III. Công nghệ */
+        .node-4 { bottom: -12.5px; left: 267.5px; } /* IV. Tính mới */
         .node-5 { top: 50px; right: 40px; } /* V. Áp dụng */
 
-        /* Label của node */
         .node-label {
-            position: absolute;
-            top: 25px;
-            left: 50%;
+            position: absolute; bottom: -20px; left: 50%;
             transform: translateX(-50%);
-            color: #a0aec0;
-            font-size: 0.8rem;
-            white-space: nowrap;
-            pointer-events: none;
+            color: rgba(255,255,255,0.7); font-size: 0.8rem;
+            white-space: nowrap; pointer-events: none;
             transition: color 0.3s;
         }
+        .node:hover .node-label { color: var(--core-color); text-shadow: 0 0 10px var(--core-color); font-weight: bold; }
 
-        .node:hover .node-label {
-            color: #fff;
-            text-shadow: 0 0 10px var(--core-color);
-            font-weight: bold;
-        }
-
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-        /* Giữ cho label không bị lộn ngược khi xoay */
-        .node-container {
-            width: 100%; height: 100%; position: absolute;
-            animation: spin 60s linear infinite reverse;
-        }
-        .orbit-2 .node-container { animation-direction: normal; animation-duration: 80s;}
-        .orbit-3 .node-container { animation-direction: reverse; animation-duration: 100s;}
-
-        /* ----- BẢNG NỘI DUNG (KÍNH MỜ) ----- */
+        /* ----- BẢNG NỘI DUNG (KÍNH MỜ) - ĐÃ THÊM HIỆU ỨNG VŨ TRỤ ----- */
         .glass-panel {
             background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border);
             border-radius: 20px;
-            padding: 40px;
-            height: 80vh;
+            padding: 30px;
+            width: 100%; height: 80vh;
             overflow-y: auto;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 240, 255, 0.05);
-            opacity: 0.1;
-            transform: translateX(50px);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(0, 240, 255, 0.05);
+            
+            opacity: 0; /* Bắt đầu ẩn */
+            transform: translateY(50px) scale(0.95);
+            pointer-events: none; /* Không che khuất khi chưa hiện */
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
         }
 
         .glass-panel.active {
-            opacity: 1;
-            transform: translateX(0);
+            opacity: 1; transform: translateY(0) scale(1);
+            pointer-events: auto; /* Kích hoạt tương tác */
+        }
+        
+        @media (max-width: 767px) {
+            .glass-panel { height: 90%; }
         }
 
-        /* Tùy chỉnh thanh cuộn */
-        .glass-panel::-webkit-scrollbar { width: 6px; }
-        .glass-panel::-webkit-scrollbar-track { background: transparent; }
-        .glass-panel::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.3); border-radius: 10px; }
+        /* Nút đóng (×) */
+        .close-panel {
+            position: absolute; top: 15px; right: 20px;
+            font-size: 1.5rem; font-weight: bold; color: rgba(255,255,255,0.5);
+            cursor: pointer; z-index: 25;
+            transition: color 0.3s;
+        }
+        .close-panel:hover { color: #fff; text-shadow: 0 0 10px var(--core-color); }
 
         .panel-title {
-            font-size: 2rem;
-            font-weight: 800;
+            font-size: 1.8rem; font-weight: 800;
             color: var(--core-color);
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            border-bottom: 1px solid rgba(0,240,255,0.2);
-            padding-bottom: 10px;
+            margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px;
+            border-bottom: 1px solid rgba(0,240,255,0.2); padding-bottom: 10px;
         }
 
         .panel-content h3 {
-            color: #fff;
-            margin: 20px 0 10px;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
+            color: #fff; margin: 20px 0 10px; font-size: 1.1rem;
+            display: flex; align-items: center;
         }
         
-        .panel-content h3::before {
-            content: '✦';
-            color: var(--core-color);
-            margin-right: 10px;
-            font-size: 1rem;
-        }
+        .panel-content h3::before { content: '✦'; color: var(--core-color); margin-right: 10px; font-size: 1rem; }
 
         .panel-content p, .panel-content li {
-            color: #cbd5e0;
-            line-height: 1.8;
-            margin-bottom: 15px;
-            font-size: 1rem;
+            color: rgba(255,255,255,0.8); line-height: 1.8;
+            margin-bottom: 15px; font-size: 0.95rem;
         }
 
         .panel-content ul { padding-left: 20px; }
@@ -214,15 +187,14 @@
         /* Màn hình chờ mặc định */
         .default-msg {
             position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            color: rgba(255,255,255,0.4);
-            font-size: 1.2rem;
-            font-style: italic;
-            text-align: center;
-            width: 100%;
+            color: rgba(255,255,255,0.5);
+            font-size: 1.1rem; font-style: italic; text-align: center;
             transition: opacity 0.3s;
+            pointer-events: none; /* Đảm bảo không che khuất */
+            z-index: 19; /* Ngay dưới panel */
         }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
@@ -230,7 +202,6 @@
     <canvas id="starfield"></canvas>
 
     <div class="galaxy-container">
-        
         <div class="core">LUMI<br>AI</div>
 
         <div class="orbit orbit-1">
@@ -264,11 +235,11 @@
         </div>
     </div>
 
-    <div class="content-container">
-        <div class="default-msg" id="default-msg">Di chuột vào các nhánh thiên hà để khám phá không gian tri thức</div>
+    <div class="content-area">
+        <div class="default-msg" id="default-msg">Nhấn vào các nhánh thiên hà tri thức của LUMI AI</div>
         
         <div class="glass-panel" id="info-panel">
-            <h2 class="panel-title" id="p-title"></h2>
+            <span class="close-panel" id="close-panel">×</span> <h2 class="panel-title" id="p-title"></h2>
             <div class="panel-content" id="p-content"></div>
         </div>
     </div>
@@ -279,16 +250,16 @@
             "panel-1": {
                 title: "I. Bối cảnh & Vấn đề",
                 content: `
-                    <h3>Thực trạng tại KĐT ĐHQGHN Hòa Lạc</h3>
+                    <h3>Thực trạng KĐT ĐHQGHN Hòa Lạc</h3>
                     <p>Hòa Lạc đang chuyển mình thành Smart City giáo dục. Sinh viên dành phần lớn thời gian tại KTX và không gian tự học. Tuy nhiên, việc tiếp cận nguồn học liệu và gia sư cá nhân hóa ngoài giờ lên lớp gặp nhiều khó khăn.</p>
-                    <h3>Những vấn đề tồn tại</h3>
+                    <h3>Vấn đề tồn tại</h3>
                     <ul>
                         <li><b>Học thụ động:</b> Hơn 70% sinh viên duy trì phương pháp học vẹt, tìm đáp án cuối cùng thay vì hiểu bản chất.</li>
                         <li><b>Lạm dụng AI:</b> Các công cụ như ChatGPT/Gemini cung cấp sẵn đáp án, làm thui chột khả năng tự giải quyết vấn đề.</li>
                         <li><b>Thiếu hỗ trợ:</b> Khó khăn trong việc tìm gia sư trực tiếp, phụ huynh khó theo dõi tiến độ.</li>
                     </ul>
                     <h3>Tác động</h3>
-                    <p>Người học dễ ỷ lại vào công nghệ, mất đi tư duy phản biện - kỹ năng cốt lõi của công dân số toàn cầu, đi ngược lại triết lý giáo dục khai phóng.</p>
+                    <p>Mất đi tư duy phản biện - kỹ năng cốt lõi của công dân số toàn cầu, đi ngược lại triết lý giáo dục khai phóng.</p>
                 `
             },
             "panel-2": {
@@ -298,12 +269,12 @@
                     <p>LUMI Campus là hệ sinh thái giáo dục xoay quanh Gia sư ảo Socratic. AI này được huấn luyện để <b>hướng dẫn thay vì trả lời</b>.</p>
                     <h3>Cách hoạt động</h3>
                     <ul>
-                        <li><b>Lớp Tương tác (Socratic):</b> Phân tích câu hỏi của sinh viên và đặt ngược lại các câu hỏi gợi mở để sinh viên tự tìm đáp án.</li>
-                        <li><b>Lớp Phân tích (Knowledge Graph):</b> Đối chiếu với Đồ thị kiến thức chuẩn ĐHQGHN để "bắt mạch" chính xác lỗ hổng kiến thức.</li>
-                        <li><b>Lớp Kết nối (Campus Integration):</b> Đồng bộ dữ liệu học vụ để cá nhân hóa mức độ gợi ý.</li>
+                        <li><b>Lớp Tương tác (Socratic):</b> AI đặt ngược lại các câu hỏi gợi mở để sinh viên tự tìm đáp án.</li>
+                        <li><b>Lớp Phân tích:</b> Đối chiếu với Đồ thị kiến thức chuẩn để "bắt mạch" chính xác lỗ hổng kiến thức.</li>
+                        <li><b>Lớp Kết nối:</b> Đồng bộ dữ liệu học vụ để cá nhân hóa gợi ý.</li>
                     </ul>
                     <h3>Điểm khác biệt</h3>
-                    <p>Trong khi AI thông thường dễ bị "ảo giác" (Hallucination) và giải bài hộ, LUMI AI được Grounding trên dữ liệu SGK chuẩn, cung cấp báo cáo chi tiết cho phụ huynh và kích thích tư duy sâu.</p>
+                    <p>Được Grounding trên dữ liệu chuẩn, cung cấp báo cáo chi tiết cho phụ huynh và kích thích tư duy sâu thay vì đưa "đáp án ăn sẵn".</p>
                 `
             },
             "panel-3": {
@@ -311,27 +282,24 @@
                 content: `
                     <h3>Công nghệ lõi</h3>
                     <ul>
-                        <li><b>LLM & SLM:</b> Sử dụng Small Language Models để tối ưu tốc độ, chi phí và chuyên biệt hóa sư phạm.</li>
-                        <li><b>RAG (Retrieval-Augmented Generation):</b> Kết hợp AI với kho dữ liệu học liệu chuẩn để đảm bảo tính chính xác tuyệt đối.</li>
-                        <li><b>Knowledge Graph:</b> Mạng lưới liên kết khái niệm Toán, Lý, Hóa, Sinh...</li>
-                        <li><b>Semantic Caching:</b> Lưu trữ thông minh luồng câu hỏi tương tự để tăng tốc phản hồi.</li>
+                        <li><b>LLM & SLM:</b> Sử dụng Small Language Models (SLM) để tối ưu tốc độ, chi phí và chuyên biệt hóa sư phạm.</li>
+                        <li><b>RAG (Retrieval-Augmented Generation):</b> Đảm bảo tính chính xác tuyệt đối của nội dung.</li>
+                        <li><b>Semantic Caching:</b> Lưu trữ luồng câu hỏi tương tự để phản hồi tức thì.</li>
                     </ul>
-                    <h3>Kiến trúc hệ thống (Microservices)</h3>
-                    <p>Gồm Tầng Giao diện (App Flutter/Web), Tầng Xử lý AI Engine (RAG, Bộ lọc Socratic) và Tầng Dữ liệu lưu trữ Đồ thị kiến thức.</p>
+                    <h3>Kiến trúc Microservices</h3>
+                    <p>Tầng Giao diện (Mobile/Web Portal), Tầng Xử lý AI Engine (RAG, Bộ lọc Socratic) và Tầng Dữ liệu lưu trữ Đồ thị kiến thức.</p>
                 `
             },
             "panel-4": {
                 title: "IV. Tính mới & Hiệu quả",
                 content: `
                     <h3>Tính mới</h3>
-                    <p>Tiên phong tại Việt Nam trong việc chuyển đổi AI từ "Cỗ máy trả lời" thành "Người thầy định hướng" bằng phương pháp Socratic kết hợp công nghệ RAG.</p>
-                    <h3>Tính khả thi</h3>
-                    <p>Công nghệ đã chín muồi, chi phí vận hành thấp. Mô hình Freemium (miễn phí cơ bản, trả phí Pro 199k/tháng) tạo dòng tiền bền vững.</p>
-                    <h3>Hiệu quả dự kiến</h3>
+                    <p>Tiên phong tại Việt Nam chuyển đổi AI từ "Cỗ máy trả lời" thành "Người thầy định hướng" bằng phương pháp Socratic kết hợp công nghệ RAG hiện đại.</p>
+                    <h3>Hiệu quả</h3>
                     <ul>
-                        <li><b>Kinh tế:</b> Giảm 80% chi phí gia sư truyền thống.</li>
-                        <li><b>Xã hội:</b> Hình thành thế hệ có tư duy tự học, giải quyết vấn đề độc lập.</li>
-                        <li><b>Môi trường:</b> Số hóa tài liệu, giảm rác thải in ấn.</li>
+                        <li><b>Kinh tế:</b> Giảm 80% chi phí gia sư truyền thống. Freemium đảm bảo bền vững.</li>
+                        <li><b>Xã hội:</b> Hình thành thế hệ người học có tư duy tự học, giải quyết vấn đề.</li>
+                        <li><b>Môi trường:</b> Số hóa hoàn toàn, giảm thiểu lãng phí giấy tờ in ấn.</li>
                     </ul>
                 `
             },
@@ -339,54 +307,83 @@
                 title: "V. Khả năng áp dụng",
                 content: `
                     <h3>Tại KĐT ĐHQGHN Hòa Lạc</h3>
-                    <p>Hạ tầng mạng đồng bộ và sinh viên nhạy bén công nghệ biến nơi đây thành "phòng thí nghiệm" hoàn hảo. Giúp ĐHQGHN khẳng định vị thế dẫn đầu trong đổi mới giáo dục.</p>
+                    <p>Hạ tầng mạnh, sinh viên nhạy bén công nghệ biến nơi đây thành "phòng thí nghiệm" lý tưởng. Giúp ĐHQGHN khẳng định vị thế dẫn đầu trong đổi mới giáo dục.</p>
                     <h3>Khả năng mở rộng</h3>
                     <ul>
-                        <li><b>Chiều ngang:</b> Mở rộng ra các cấp học từ Tiểu học đến Sau đại học.</li>
-                        <li><b>Chiều dọc:</b> Phát triển đa ngôn ngữ, xuất khẩu giải pháp ra khu vực dưới dạng SaaS.</li>
+                        <li><b>Chiều ngang:</b> Áp dụng cho mọi cấp học từ tiểu học đến sau đại học.</li>
+                        <li><b>Chiều dọc:</b> Phát triển phiên bản đa ngôn ngữ, SaaS khu vực.</li>
                     </ul>
                     <h3>Kết luận</h3>
-                    <p>LUMI AI đặt người học vào trung tâm tư duy, giúp sinh viên không chỉ sở hữu bằng cấp mà còn sở hữu một bộ óc tinh nhạy, làm chủ kỷ nguyên AI.</p>
+                    <p>Bước đi chiến lược định hình lại phương pháp học tập. Sinh viên không chỉ sở hữu bằng cấp, mà sở hữu bộ óc sẵn sàng trước thách thức AI.</p>
                 `
             }
         };
 
-        /* ----- TƯƠNG TÁC HOVER ----- */
+        /* ----- TƯƠNG TÁC NHẤN (CLICK - QUAN TRỌNG CHO MOBILE) ----- */
         const nodes = document.querySelectorAll('.node');
         const infoPanel = document.getElementById('info-panel');
         const defaultMsg = document.getElementById('default-msg');
         const pTitle = document.getElementById('p-title');
         const pContent = document.getElementById('p-content');
+        const closeBtn = document.getElementById('close-panel');
 
+        function updateAndShowPanel(dataId) {
+            const data = projectData[dataId];
+            if (!data) return;
+
+            pTitle.textContent = data.title;
+            pContent.innerHTML = data.content;
+
+            defaultMsg.style.opacity = '0';
+            defaultMsg.style.pointerEvents = 'none'; // Cho phép nhấn xuyên qua khi tin nhắn biến mất
+
+            // Use visibility to ensure pointer events are correct on Mobile
+            infoPanel.style.visibility = 'visible';
+            infoPanel.classList.add('active');
+        }
+
+        function closePanelFn() {
+            infoPanel.classList.remove('active');
+            // Wait for transition to finish before hiding completely
+            setTimeout(() => {
+                infoPanel.style.visibility = 'hidden';
+                defaultMsg.style.opacity = '1';
+                defaultMsg.style.pointerEvents = 'auto'; // Re-enable interaction
+            }, 500); // 0.5s matching CSS transition
+        }
+
+        // 1. Nhấn vào các Node khác nhau
         nodes.forEach(node => {
-            node.addEventListener('mouseenter', () => {
-                const target = node.getAttribute('data-target');
-                const data = projectData[target];
-                
-                // Cập nhật nội dung
-                pTitle.textContent = data.title;
-                pContent.innerHTML = data.content;
-                
-                // Ẩn chữ mặc định, hiện bảng kính
-                defaultMsg.style.opacity = '0';
-                infoPanel.classList.add('active');
+            // Sự kiện 'click' hoạt động 100% trên cả Desktop và Mobile
+            node.addEventListener('click', (e) => {
+                const targetId = node.getAttribute('data-target');
+                updateAndShowPanel(targetId);
             });
         });
 
-        /* ----- CODE VẼ SAO VŨ TRỤ (CANVAS) ----- */
+        // 2. Nhấn vào nút Đóng
+        closeBtn.addEventListener('click', (e) => {
+            closePanelFn();
+        });
+
+        // ----- CODE VẼ SAO VŨ TRỤ (CANVAS) - ĐÃ TĂNG TỐC HIỆU ỨNG ----- */
         const canvas = document.getElementById('starfield');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
 
         const stars = [];
+        // Tạo sao
         for(let i = 0; i < 200; i++) {
             stars.push({
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.width,
                 radius: Math.random() * 1.5,
                 opacity: Math.random(),
-                speed: (Math.random() * 0.02) + 0.005
+                // Tăng tốc độ thay đổi độ mờ (Lấp lánh nhanh hơn)
+                opacitySpeed: (Math.random() * 0.03) + 0.01,
+                // Tăng tốc độ chuyển động nhẹ
+                speed: (Math.random() * 0.01) + 0.005 
             });
         }
 
@@ -395,13 +392,15 @@
             stars.forEach(star => {
                 ctx.beginPath();
                 ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-                ctx.fillStyle = \`rgba(0, 240, 255, \${star.opacity})\`;
+                ctx.fillStyle = `rgba(0, 240, 255, ${star.opacity})`;
                 ctx.fill();
 
-                // Tạo hiệu ứng lấp lánh và chuyển động từ từ lên trên
-                star.opacity += star.speed;
-                if(star.opacity > 1 || star.opacity < 0) star.speed = -star.speed;
-                star.y -= 0.2;
+                // Cập nhật hiệu ứng lấp lánh (mờ/rõ rệt liên tục)
+                star.opacity += star.opacitySpeed;
+                if(star.opacity > 1 || star.opacity < 0.1) star.opacitySpeed = -star.opacitySpeed;
+                
+                // Cập nhật hiệu ứng chuyển động nhẹ lên trên
+                star.y -= 0.3;
                 if(star.y < 0) star.y = canvas.height;
             });
             requestAnimationFrame(drawStars);
